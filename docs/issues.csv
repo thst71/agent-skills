@@ -127,3 +127,56 @@ A further variant dimension (e.g. `init.sh <node|python> <bdt|plain> [arch] <nam
 ## Done When
 
 - The variant is generated and green in the template's CI."
+AS-15,thst71/agent-skills,Feature,Fill the Checked by lines of requirements from the component tests,spec-system;testing,,,"## Context
+
+The spec-system puts the tests of a requirement that no acceptance scenario checks into the technical specification: its template ends with `Checked by <the tests, where no acceptance scenario checks the requirement>.`, and the Evidence rule says ""the TS names the tests that check it"". The requirement itself names none, so a requirement checked by component tests can only be found through the TS items that implement it, and no tool reads those lines. In wos-intel, 26 of 37 requirements have no acceptance scenario (run loop, device behaviour, values `detect` doesn't print) and their component tests exist and the technical specification items name them in `Checked by` lines, but nothing counts them, so the traceability report lists the requirements as uncovered.
+
+## Idea
+
+- The `Checked by` line is filled from the component tests: every requirement without an acceptance scenario names the component (or unit, integration) tests that check it; a requirement with acceptance scenarios may name them in addition.
+- One reference format per test, which maps one to one to a test case of the JUnit XML that every toolchain profile already writes (see AS-16). Each profile shows how a test is written in the line, e.g. python `tests/test_flow.py::test_boss_lock_survives_restart` → classname `tests.test_flow`, name `test_boss_lock_survives_restart`; a parametrised test is named without its parameters and stands for all its cases.
+- implement-user-story writes the line for the requirements of the story; create-requirement and update-requirement keep it; definition-of-done checks that every named test exists and that every requirement without an acceptance scenario has the line; the review gate rejects a requirement without either.
+
+## Open Questions
+
+- Does the requirement get its own `Checked by` line, or does the validator follow the TS items that trace to it and read theirs? Following the TS keeps one list of tests; a line in the requirement is simpler to count and to review.
+- Is a requirement that only a manual test can check (later MT, AS-5) allowed an explanation instead of tests?
+
+## Done When
+
+- spec-system defines the line and its format; the profiles show the test reference; the skills above fill and check it; released.
+- wos-intel's 26 uncovered requirements carry the line (its own change there)."
+AS-16,thst71/spec-validator,Feature,Count component tests from JUnit results in the traceability report,validator;testing;bdt,,AS-15,"## Context
+
+The traceability report (`-trace-report -results <cucumber.json>`) counts a requirement as covered only by acceptance scenarios. Requirements checked by component tests (`Checked by` line, AS-15) stay ""uncovered"", so the report of a release understates what is tested: wos-intel 0.2.0 shows 11 of 37 requirements covered, while its 312 component tests check most of the other 26. Every toolchain profile already writes JUnit XML for the test durations (`build/test/junit.xml`, Surefire/Failsafe and Gradle `TEST-*.xml`), but the validator reads only Cucumber JSON.
+
+## Idea
+
+- A new input for the JUnit XML results of the component tests, e.g. `-junit <file|dir|glob>` (several files, as Java writes one per class), next to `-results`.
+- The validator reads the `Checked by` lines (of the requirements or of the TS items that trace to them, as AS-15 decides), matches each named test to the test cases of the JUnit results (format from AS-15), and counts a requirement as covered when all its named tests ran and passed (a parametrised test: all of its cases).
+- The report keeps the two levels apart: per requirement the acceptance scenarios and the component tests with their results; the summary shows covered by scenarios, covered by component tests only, and uncovered. New findings: a named test that is missing from the results (not run or renamed), and a failed one.
+- The test report may get a section for the component test results (count, failures, durations; see AS-4).
+
+## Open Questions
+
+- Without `-junit`, does the report list the `Checked by` tests as ""not run"", or keep today's view?
+- Is a requirement with failing scenarios but passing component tests covered? (Probably no: the stronger level decides.)
+
+## Done When
+
+- FR and tests updated, validator released; the report of a project with `Checked by` lines and JUnit results shows the component test coverage."
+AS-17,thst71/agent-skills,Task,Pass the component test results to the traceability report,testing;bdt;release,,AS-15;AS-16,"## Context
+
+With AS-15 (lines) and AS-16 (validator) the traceability report can count component tests, but the library doesn't feed it: the release and pull-request workflow templates run `check`, which writes the JUnit XML, and throw it away; the `docs` job only receives `bdt-results`. The traceability-report skill runs the validator with the Cucumber JSON only.
+
+## Idea
+
+- The workflow templates (`release/release.yml`, `release/pull-request.yml`) upload the JUnit results of the build job (artifact `test-results`) and pass them to the report steps with the Cucumber JSON.
+- traceability-report runs `check` (or the `test` task) as well as `bdt` and calls the validator with both results; reading the report covers the new findings (named test missing or failed).
+- The toolchain profiles name the JUnit path that the templates and the skill pass on (`build/test/junit.xml`, `target/surefire-reports/`, `build/test-results/`).
+- Pin the spec-validator release of AS-16 in the library (launcher default) only with this change.
+
+## Done When
+
+- Templates, skill and profiles updated; the template CI shows the component tests in the traceability report of every variant; released.
+- Adopted in wos-intel: workflows upload and pass the JUnit results, lock raised to the AS-16 release (its own change there)."
