@@ -1,5 +1,5 @@
 id,repository,type,title,labels,milestone,depends_on,body
-AS-1,the-finest-info/agent-skills,Feature,Agent roles per generation step,roles;skills,,,"## Context
+AS-1,thst71/agent-skills,Feature,Agent roles per generation step,roles;skills,,,"## Context
 
 The user's ""next big change"": every generation step from the stakeholder input down to the implementation gets an agent role, so a step no longer needs the full context of all document levels. v0.8.0 prepared it: every level skill names what it reads (`## Reads`), and the review gates stop between the levels.
 
@@ -20,7 +20,7 @@ The user's ""next big change"": every generation step from the stakeholder input
 - Every level skill names its role and its hand-over.
 - The README user's guide shows a feature going through the roles.
 - Tried end to end in one project (wos-intel or project-template)."
-AS-2,the-finest-info/spec-validator,Feature,Reverse traceability rule: every item of a kind is referenced,validator;architecture,,,"## Context
+AS-2,thst71/spec-validator,Feature,Reverse traceability rule: every item of a kind is referenced,validator;architecture,,,"## Context
 
 Traceability rules check ""every X references a Y"". The architecture overview needs the other direction: every functional requirement is served by at least one logical function (`LF-n` references `FR-x.y`). spec-system says the validator does not check it yet; `update-architecture` checks it by hand.
 
@@ -32,7 +32,7 @@ A rule form for ""every Y is referenced by an X"", e.g. `{""kind"": ""FR"", ""re
 
 - The rule is in the config schema, the FR and the tests of spec-validator.
 - Released; the release notes name the rule."
-AS-3,the-finest-info/agent-skills,Task,Use the reverse traceability rule for the architecture coverage check,spec-system;architecture,,AS-2,"## Context
+AS-3,thst71/agent-skills,Task,Use the reverse traceability rule for the architecture coverage check,spec-system;architecture,,AS-2,"## Context
 
 Once spec-validator has the reverse rule (AS-2), the coverage check ""every FR is served by a function"" can move from `update-architecture` into the validator.
 
@@ -41,7 +41,7 @@ Once spec-validator has the reverse rule (AS-2), the coverage check ""every FR i
 - spec-system ""Architecture Overview / Validation"" lists the rule; the sentence ""does not yet check"" is gone.
 - `architecture-adopt` adds the rule to `.spec-validator.json`; `update-architecture` relies on the validator instead of checking by hand.
 - The tag message names the change under ""Affects projects"" (raise the lock, add the rule)."
-AS-4,the-finest-info/spec-validator,Feature,Durations in the test report,validator;testing;bdt,,,"## Context
+AS-4,thst71/spec-validator,Feature,Durations in the test report,validator;testing;bdt,,,"## Context
 
 Since agent-skills v0.8.0 every test run records the execution time of every test. The BDT test report (`-test-report`, Cucumber JSON → AsciiDoc) doesn't show them yet, although the Cucumber JSON holds a duration per step (nanoseconds).
 
@@ -52,7 +52,7 @@ The report shows the duration per scenario (sum of its steps) and the total; opt
 ## Done When
 
 - The test report of a release shows the durations; FR and tests updated; released."
-AS-5,the-finest-info/agent-skills,Feature,Manual tests (MT) as a test kind,bdt;testing;spec-system,,,"## Context
+AS-5,thst71/agent-skills,Feature,Manual tests (MT) as a test kind,bdt;testing;spec-system,,,"## Context
 
 Some requirements can only be accepted by hand: in wos-intel, runs against the real device. spec-validator's config already has a list of test kinds, so manual tests were planned from the start of BDT.
 
@@ -66,7 +66,7 @@ Some requirements can only be accepted by hand: in wos-intel, runs against the r
 - Format: Gherkin with a tag, or AsciiDoc items?
 - Where does the execution record live, and does a release require a recent one?
 - Does spec-validator need changes beyond the test-kind list?"
-AS-6,the-finest-info/agent-skills,Task,Blackbox tests with a fake at the process boundary,bdt;testing,,,"## Context
+AS-6,thst71/agent-skills,Task,Blackbox tests with a fake at the process boundary,bdt;testing,,,"## Context
 
 A product that drives an external program or device (wos-intel drives the game through `adb`) has no blackbox scenarios for its main loop: the run needs the device. wos-intel can configure the path of its tool (`device.adb_path`), so a scripted fake executable would allow scenarios for the run loop without a device.
 
@@ -78,7 +78,7 @@ A product that drives an external program or device (wos-intel drives the game t
 
 - The pattern is described once, language-independent; the profiles show how a fake executable is provided.
 - Tried in wos-intel (its own story there)."
-AS-7,the-finest-info/agent-skills,Task,Guidance on test doubles for deterministic collaborators,testing,,,"## Context
+AS-7,thst71/agent-skills,Task,Guidance on test doubles for deterministic collaborators,testing,,,"## Context
 
 wos-intel's run-loop tests were slow because each look of the fake game ran the full detection. Two fixes were weighed (see docs/design-notes.md, ""Testing""):
 
@@ -94,7 +94,7 @@ A short rule in the testing guidance: measure first; for a deterministic, expens
 ## Done When
 
 - The rule is in one place (toolchain or a test skill), language-independent."
-AS-8,the-finest-info/spec-validator,Feature,Recognise anchors inside table cells,validator,,,"## Context
+AS-8,thst71/spec-validator,Feature,Recognise anchors inside table cells,validator,,,"## Context
 
 spec-validator recognises an anchor (`[[ID]]`) only when it stands alone on a line. In a table cell it has to go on its own line, which spec-system now documents. The architecture's function table and allocation matrix hit this.
 
@@ -105,7 +105,7 @@ Recognise anchors at the start of an AsciiDoc table cell (`| [[LF-1]] Observe`),
 ## Done When
 
 - Decided; if implemented, the spec-system rule is relaxed in the next library version."
-AS-9,the-finest-info/agent-skills,Task,Import docs/issues.csv into a GitHub project,tooling,,,"## Context
+AS-9,thst71/agent-skills,Task,Import docs/issues.csv into a GitHub project,tooling,,,"## Context
 
 Open ideas are kept in docs/issues.csv until the library uses GitHub issues. Each row holds what an issue needs: repository, type, title, labels, milestone, dependencies and the body.
 
@@ -116,7 +116,7 @@ A script that creates the issues with `gh issue create` in the row's repository,
 ## Done When
 
 - All rows exist as issues; the CSV is removed or marked as imported."
-AS-13,the-finest-info/project-template,Feature,Offer the architecture overview as a template variant,architecture,,,"## Context
+AS-13,thst71/project-template,Feature,Offer the architecture overview as a template variant,architecture,,,"## Context
 
 Since agent-skills v0.8.0 the architecture overview is opt-in (`architecture-adopt`). project-template's variants cover language and BDT, not the architecture.
 
@@ -127,7 +127,7 @@ A further variant dimension (e.g. `init.sh <node|python> <bdt|plain> [arch] <nam
 ## Done When
 
 - The variant is generated and green in the template's CI."
-AS-15,the-finest-info/agent-skills,Feature,Fill the Checked by lines of requirements from the component tests,spec-system;testing,,,"## Context
+AS-15,thst71/agent-skills,Feature,Fill the Checked by lines of requirements from the component tests,spec-system;testing,,,"## Context
 
 The spec-system puts the tests of a requirement that no acceptance scenario checks into the technical specification: its template ends with `Checked by <the tests, where no acceptance scenario checks the requirement>.`, and the Evidence rule says ""the TS names the tests that check it"". The requirement itself names none, so a requirement checked by component tests can only be found through the TS items that implement it, and no tool reads those lines. In wos-intel, 26 of 37 requirements have no acceptance scenario (run loop, device behaviour, values `detect` doesn't print) and their component tests exist and the technical specification items name them in `Checked by` lines, but nothing counts them, so the traceability report lists the requirements as uncovered.
 
@@ -146,7 +146,7 @@ The spec-system puts the tests of a requirement that no acceptance scenario chec
 
 - spec-system defines the line and its format; the profiles show the test reference; the skills above fill and check it; released.
 - wos-intel's 26 uncovered requirements carry the line (its own change there)."
-AS-16,the-finest-info/spec-validator,Feature,Count component tests from JUnit results in the traceability report,validator;testing;bdt,,AS-15,"## Context
+AS-16,thst71/spec-validator,Feature,Count component tests from JUnit results in the traceability report,validator;testing;bdt,,AS-15,"## Context
 
 The traceability report (`-trace-report -results <cucumber.json>`) counts a requirement as covered only by acceptance scenarios. Requirements checked by component tests (`Checked by` line, AS-15) stay ""uncovered"", so the report of a release understates what is tested: wos-intel 0.2.0 shows 11 of 37 requirements covered, while its 312 component tests check most of the other 26. Every toolchain profile already writes JUnit XML for the test durations (`build/test/junit.xml`, Surefire/Failsafe and Gradle `TEST-*.xml`), but the validator reads only Cucumber JSON.
 
@@ -165,7 +165,7 @@ The traceability report (`-trace-report -results <cucumber.json>`) counts a requ
 ## Done When
 
 - FR and tests updated, validator released; the report of a project with `Checked by` lines and JUnit results shows the component test coverage."
-AS-17,the-finest-info/agent-skills,Task,Pass the component test results to the traceability report,testing;bdt;release,,AS-15;AS-16,"## Context
+AS-17,thst71/agent-skills,Task,Pass the component test results to the traceability report,testing;bdt;release,,AS-15;AS-16,"## Context
 
 With AS-15 (lines) and AS-16 (validator) the traceability report can count component tests, but the library doesn't feed it: the release and pull-request workflow templates run `check`, which writes the JUnit XML, and throw it away; the `docs` job only receives `bdt-results`. The traceability-report skill runs the validator with the Cucumber JSON only.
 
@@ -180,7 +180,7 @@ With AS-15 (lines) and AS-16 (validator) the traceability report can count compo
 
 - Templates, skill and profiles updated; the template CI shows the component tests in the traceability report of every variant; released.
 - Adopted in wos-intel: workflows upload and pass the JUnit results, lock raised to the AS-16 release (its own change there)."
-AS-18,the-finest-info/release-actions,Feature,verify-release-tag fails fast on release notes that are not prepared,release,,,"## Context
+AS-18,thst71/release-actions,Feature,verify-release-tag fails fast on release notes that are not prepared,release,,,"## Context
 
 A release tag runs the jobs `verify`, `build` and `docs` before `publish-release` checks the release notes: the heading `== Release v<version> (YYYY-MM-DD)` and the line `Built with agent-skills v<version>.`. spec-validator v0.3.0 was tagged with its notes still `(unreleased)`: the run built and rendered everything and failed only in `publish`. A pushed tag is never moved, so publishing took a new patch version, v0.3.1.
 
@@ -197,7 +197,7 @@ A release tag runs the jobs `verify`, `build` and `docs` before `publish-release
 
 - verify-release-tag fails on an unreleased heading and on a wrong ""Built with"" line; cases in `test/verify_test.sh`; released.
 - The release workflow templates of agent-skills pin that release."
-AS-19,the-finest-info/agent-skills,Feature,One command to prepare a release,release;tooling,,,"## Context
+AS-19,thst71/agent-skills,Feature,One command to prepare a release,release;tooling,,,"## Context
 
 Preparing a release is a manual step of the release skill: date the heading of the release notes, write the ""Built with"" line, commit `chore(release): <version>` (steps 3 and 4). An agent does it only when asked, so the user has to remember a separate request before every tag; tagging without it fails the release (spec-validator v0.3.0, see AS-18).
 

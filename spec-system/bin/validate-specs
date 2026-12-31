@@ -6,12 +6,12 @@
 # Usage: validate-specs [validator arguments]
 #        validate-specs --update [v<version>]   pin a release (default: the latest release) in the lock
 # Environment: SPEC_VALIDATOR_SIGNERS  allowed_signers file for --update (default ~/.agents/allowed_signers)
-#              SPEC_VALIDATOR_BASE_URL the validator's repository (default https://github.com/the-finest-info/spec-validator)
+#              SPEC_VALIDATOR_BASE_URL the validator's repository (default https://github.com/thst71/spec-validator)
 set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
 lock=$(cd "$here/../../.." && pwd)/spec-validator.lock
-base=${SPEC_VALIDATOR_BASE_URL:-https://github.com/the-finest-info/spec-validator}
+base=${SPEC_VALIDATOR_BASE_URL:-https://github.com/thst71/spec-validator}
 
 fail() {
 	echo "validate-specs: $*" >&2
@@ -123,8 +123,8 @@ if [ ! -x "$binary" ]; then
 			echo "validate-specs: download failed, running from source with go" >&2
 			rm -rf "$work"
 			# The module path the pinned release declares: the repository moved to
-			# the-finest-info, and from 0.3.0 the module path follows it.
-			module=github.com/the-finest-info/spec-validator
+			# thst71, and from 0.3.0 the module path follows it.
+			module=github.com/thst71/spec-validator
 			case $version in
 			0.[0-2].*) module=github.com/thst71/spec-validator ;;
 			esac

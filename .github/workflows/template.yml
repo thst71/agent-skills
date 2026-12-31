@@ -15,6 +15,6 @@ permissions:
 
 jobs:
   variants:
-    uses: the-finest-info/project-template/.github/workflows/template.yml@main
+    uses: thst71/project-template/.github/workflows/template.yml@main
     with:
       agent-skills-ref: ${{ github.event.pull_request.head.sha || github.sha }}
