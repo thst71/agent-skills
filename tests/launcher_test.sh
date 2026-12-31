@@ -133,13 +133,14 @@ fake "$work/override" override 0.0.0
 check "SPEC_VALIDATOR" 0 "override -x" env SPEC_VALIDATOR="$work/override/spec-validator" "$launcher" -x
 
 # The download fails and Go is there: run from source with the module path the pinned release
-# declares (the repository moved to thst71; from 0.3.0 the module path follows it).
+# declares (the repository moved to the-finest-info; from 0.3.0 the module path follows it
+# the repo moved back to thst71 on 0.4.0 and modules path follows).
 mkdir -p "$work/go"
 # shellcheck disable=SC2016 # $* belongs to the fake go
 printf '#!/bin/sh\necho "go $*"\n' >"$work/go/go"
 chmod +x "$work/go/go"
 cp "$lock" "$work/lock.saved"
-for pin in "0.2.1 github.com/thst71/spec-validator" "0.3.1 github.com/thst71/spec-validator"; do
+for pin in "0.2.1 github.com/thst71/spec-validator" "0.3.1 github.com/the-finest-info/spec-validator" "0.4.0 github.com/thst71/spec-validator"; do
 	read -r pinned module <<<"$pin"
 	printf 'version %s\n%s  spec-validator_%s_%s_%s.tar.gz\n' "$pinned" "$zero" "$pinned" "$os" "$arch" >"$lock"
 	check "go fallback $pinned" 0 "go run $module/cmd/spec-validator@v$pinned -x" \
